@@ -1,20 +1,20 @@
-# Face similarity
+# Face similarity — siamese network
 
-This project wants to train a similarity network based on siamese network. After training, you should be able to find the closest person to yourself.
+> Training a **siamese network** to measure how similar two faces are, then finding the closest match to any photo.
 
-All the project is available in the notebook.
+## How it works
 
-It will firstly download the data for training, create the dataset and the model and finally train it. The model will then be saved and tested on an another dataset.
+1. Downloads a face dataset and builds pairs of images (same person / different people).
+2. Trains a siamese network: two branches with shared weights map each face to an embedding, and the distance between embeddings measures similarity.
+3. Saves the model and evaluates it on another dataset.
+4. Given your own picture, returns the closest people among a reference set (by default, the training set).
 
-You can also specify your own personal image to see your closest match in among certain persons (by default in the training set).
+Everything runs from the notebook `Face similarity.ipynb`; helpers are in `utils.py`.
 
-### Example
+## Example
 
-This is an example obtained with a personal picture.
+Closest matches found for a personal picture:
 
-<img
-src="example.png"
-raw=true
-alt="Subject Pronouns"
-style="margin-right: 10px;"
-/>
+<img src="example.png" alt="Closest matches for a personal picture" width="600">
+
+**Stack**: Python · PyTorch · Jupyter
